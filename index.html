@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra historia ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#24151d,#563442,#271b27);
+  color: #fff3e9;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 14px;
+}
+
+.player {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255,244,235,.09);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 25px;
+  padding: 27px 22px;
+  text-align: center;
+  box-shadow: 0 20px 60px #0006;
+}
+
+.heart { font-size: 32px; }
+
+h1 {
+  font-size: 29px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #e8c9c4;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.cover {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 23px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#9d6874,#442b3b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 75px;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.track-title {
+  font-size: 20px;
+  min-height: 28px;
+  margin: 10px 0 5px;
+}
+
+.track-number {
+  color: #e6c6c1;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #e8b6b7;
+  cursor: pointer;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  color: #e6c6c1;
+  font-size: 12px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 27px;
+  margin: 22px 0;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  color: #fff3e9;
+  background: transparent;
+}
+
+.control { font-size: 28px; }
+
+.play {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e9b9ba;
+  color: #38232d;
+  font-size: 27px;
+}
+
+.playlist {
+  margin-top: 20px;
+  text-align: left;
+  border-top: 1px solid #ffffff25;
+  padding-top: 15px;
+}
+
+.playlist h2 {
+  font-size: 17px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.song {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 11px 9px;
+  border-radius: 9px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.song.active {
+  background: #ffffff19;
+  color: #f2c4c5;
+}
+
+.song span:first-child {
+  width: 28px;
+  color: #d7b6b8;
+}
+
+.footer {
+  margin-top: 23px;
+  color: #e6c6c1;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="player">
+  <div class="heart">♥</div>
+  <h1>Nuestra historia</h1>
+  <div class="subtitle">Una canción, un recuerdo, nosotros.</div>
+
+  <div class="cover">♥</div>
+
+  <div class="track-title" id="title">Ban ban bagidiban</div>
+  <div class="track-number" id="number">Canción 1 de 14</div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <input id="progress" type="range" min="0"
+         max="100" value="0">
+
+  <div class="times">
+    <span id="current">0:00</span>
+    <span id="duration">0:00</span>
+  </div>
+
+  <div class="controls">
+    <button class="control" id="previous" aria-label="Anterior">⏮</button>
+    <button class="play" id="play" aria-label="Reproducir">▶</button>
+    <button class="control" id="next" aria-label="Siguiente">⏭</button>
+  </div>
+
+  <div class="playlist">
+    <h2>Nuestra lista de canciones ♫</h2>
+    <div id="songs"></div>
+  </div>
+
+  <div class="footer">Hecho con mucho cariño para ti ❤️</div>
+</div>
+
+<script>
+const tracks = [
+  ["Ban ban bagidiban","1lLQfGj6DKrloIEuvfH_p7dxHHhiFk22q"],
+  ["Canción de Lily de buenas noches","1asdNqt_CyIrPWiVwtBrgod9oW2E2DyRM"],
+  ["Canción Puzzles","1kBJ_tmp4X_KnTgqOVfy8GP5_siL8GNar"],
+  ["Frase (Barney Stinson)","1o5pLVLNrJJt9WlKM2SMDGWnCehU9X21O"],
+  ["Intro","19aVsn7eBlckYieJourfY35uab2dBLn91"],
+  ["It Was The Best Night Ever","1epmb11PgnXsZF6-UMrmig_06media8p_"],
+  ["Legen-wait a moment-dary","111j6Ru2MCJnQtWor7wSeIST80WszRrCt"],
+  ["Let's Go To The Mall","1TOSrfVJKBa5gnc0tapzG3aXGhjGyx-pr"],
+  ["Nothing Suits Me Like A Suit","1Lexh4RTWir91Dq0OSgSu2Qhj1LURPnMS"],
+  ["Oasis - Wonderwall","13SB9SlHoDoLjsEzbkGB6ZkirwqrPFshs"],
+  ["P.S I Love You","1HuVfb0GIuE1ugIMFlAsq3ICBwWHwT7gP"],
+  ["Sandcastles in the Sand","1SahYdsjHKglbZ1HgTXwGGzIRTqb-hjcI"],
+  ["The Beaver Song","1oakwDFoZJcsMiraRkso1SMO4_qrYNUS7"],
+  ["I'm Gonna Be (500 Miles)","1FA7sLUPH7K_6AW6P_30rEBNzbQdQqdWz"]
+];
+
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("play");
+const progress = document.getElementById("progress");
+const title = document.getElementById("title");
+const number = document.getElementById("number");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const songs = document.getElementById("songs");
+
+let index = 0;
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return min + ":" + String(sec).padStart(2,"0");
+}
+
+function loadTrack(i, autoplay = false) {
+  index = (i + tracks.length) % tracks.length;
+  const [name,id] = tracks[index];
+
+  title.textContent = name;
+  number.textContent = `Canción ${index+1} de ${tracks.length}`;
+
+  audio.src = `https://drive.google.com/uc?export=download&id=${id}`;
+  audio.load();
+
+  document.querySelectorAll(".song").forEach((el,j) => {
+    el.classList.toggle("active",j === index);
+  });
+
+  if (autoplay) {
+    audio.play().then(() => {
+      playButton.textContent = "Ⅱ";
+    }).catch(() => {
+      playButton.textContent = "▶";
+      alert("No se ha podido reproducir esta canción. Comprueba el acceso de Google Drive.");
+    });
+  } else {
+    playButton.textContent = "▶";
+  }
+}
+
+tracks.forEach(([name],i) => {
+  const button = document.createElement("button");
+  button.className = "song";
+  button.innerHTML = `<span>${String(i+1).padStart(2,"0")}</span><span></span>`;
+  button.lastElementChild.textContent = name;
+  button.addEventListener("click",() => loadTrack(i,true));
+  songs.appendChild(button);
+});
+
+playButton.addEventListener("click",() => {
+  if (audio.paused) {
+    audio.play().then(() => {
+      playButton.textContent = "Ⅱ";
+    }).catch(() => {
+      alert("No se ha podido reproducir el audio. Comprueba el enlace.");
+    });
+  } else {
+    audio.pause();
+    playButton.textContent = "▶";
+  }
+});
+
+document.getElementById("next").addEventListener("click",() => {
+  loadTrack(index+1,true);
+});
+
+document.getElementById("previous").addEventListener("click",() => {
+  if (audio.currentTime > 3) {
+    audio.currentTime = 0;
+  } else {
+    loadTrack(index-1,true);
+  }
+});
+
+audio.addEventListener("timeupdate",() => {
+  if (audio.duration) {
+    progress.value = audio.currentTime / audio.duration * 100;
+    current.textContent = formatTime(audio.currentTime);
+  }
+});
+
+audio.addEventListener("loadedmetadata",() => {
+  duration.textContent = formatTime(audio.duration);
+});
+
+progress.addEventListener("input",() => {
+  if (audio.duration) {
+    audio.currentTime = progress.value / 100 * audio.duration;
+  }
+});
+
+audio.addEventListener("ended",() => {
+  if (index < tracks.length-1) {
+    loadTrack(index+1,true);
+  } else {
+    playButton.textContent = "▶";
+    progress.value = 0;
+  }
+});
+
+audio.addEventListener("error",() => {
+  playButton.textContent = "▶";
+});
+
+loadTrack(0);
+</script>
+</body>
+</html>
