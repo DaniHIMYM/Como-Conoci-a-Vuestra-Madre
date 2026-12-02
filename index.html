@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuestra historia ❤️</title>
+<title>Te amo cuchicuchi ❤️</title>
 <style>
 * { box-sizing: border-box; }
 
@@ -183,7 +183,7 @@ button {
     <div id="songs"></div>
   </div>
 
-  <div class="footer">Hecho con mucho cariño para ti ❤️</div>
+  <div class="footer">Hecho con mucho cariño por el cuchicuchi ❤️</div>
 </div>
 
 <script>
@@ -229,8 +229,8 @@ function loadTrack(i, autoplay = false) {
   title.textContent = name;
   number.textContent = `Canción ${index+1} de ${tracks.length}`;
 
-  audio.src = `https://drive.google.com/uc?export=download&id=${id}`;
-  audio.load();
+  audio.src = `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+audio.load();
 
   document.querySelectorAll(".song").forEach((el,j) => {
     el.classList.toggle("active",j === index);
